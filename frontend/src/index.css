@@ -1,0 +1,174 @@
+@tailwind base;
+
+
+:root {
+    --console-color: #ffb000;
+    --console-bg: #1a1100;
+}
+
+html.amber{
+    --console-color: #ffb000;
+    --console-bg: #1a1100;
+}
+html.matrix{
+    --console-color: #14fcde;
+    --console-bg: #031e11;
+}
+html.toxic{
+    --console-color: #ccff00;
+    --console-bg: #0a1100;
+}
+html.ghost{
+    --console-color: #d1eaff;
+    --console-bg: #050508;
+}
+@tailwind components;
+@tailwind utilities;
+/* Hide scrollbar but keep scrolling */
+.no-scrollbar::-webkit-scrollbar {
+    display: none; /* Chrome, Safari, Edge */
+}
+
+.no-scrollbar {
+    -ms-overflow-style: none;  /* IE & old Edge */
+    scrollbar-width: none;     /* Firefox */
+}
+
+/* Prevents "ghost" line shift in contentEditable */
+[contenteditable] br {
+    display: none;
+}
+
+@layer utilities {
+
+    .scanlines {
+        background: linear-gradient(
+                to bottom,
+                rgba(255, 255, 255, 0),
+                rgba(255, 255, 255, 0) 50%,
+                rgba(0, 0, 0, 0.2) 70%,
+                rgba(0, 0, 0, 0.6)
+        );
+        background-size: 100% 0.22rem;
+        pointer-events: none;
+        position: absolute; /* Added: usually needed for scanline overlays */
+        inset: 0;
+        z-index: 20;
+    }
+
+    .output {
+        animation: crt-output 10ms infinite;
+        background-color: @console-bg;
+        overflow: scroll;
+        position: relative;
+
+        pointer-events: auto;
+        text-shadow: 0rem 0.2rem 1rem lighten(@console-bg,20%);
+        z-index: 10
+    }
+
+    .glow_amber {
+        animation: crt-glow 60s infinite;
+        background: radial-gradient(
+                circle at center,
+                rgba(255, 176, 0, 1) 0%,
+                rgba(255, 176, 0, 0.88) 58%,
+                rgba(204, 141, 0, 0.57) 80%,
+                rgba(51, 35, 0, 0.27) 93%,
+                rgba(0, 0, 0, 0) 100%
+        );
+        opacity: 0.15;
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+    }
+
+    .glow_matrix {
+        animation: crt-glow 60s infinite;
+        background:
+                radial-gradient(circle at center,
+                rgba(27,212,89,1) 0%,
+                rgba(27,212,89,0.88) 58%,
+                rgba(21,235,92,0.57) 80%,
+                rgba(19,94,29,0.27) 93%,
+                rgba(10,23,12,0) 100%);
+
+        opacity: 0.15;
+        pointer-events: none;
+        position: fixed;
+        inset: 0;
+        z-index: 30;
+    }
+    .glow_toxic {
+        animation: crt-glow 60s infinite;
+        background:
+                radial-gradient(circle at center,
+                rgba(204, 255, 0, 1) 0%,
+                rgba(204, 255, 0, 0.88) 58%,
+                rgba(150, 180, 0, 0.57) 80%,
+                rgba(20, 30, 0, 0.27) 93%,
+                rgba(0, 0, 0, 0) 100%);
+        opacity: 0.15;
+        pointer-events: none;
+        position: fixed;
+        z-index: 30;
+    }
+    .glow_ghost {
+        animation: crt-glow 60s infinite;
+        background:
+                radial-gradient(circle at center,
+                rgba(209, 234, 255, 1) 0%,
+                rgba(209, 234, 255, 0.88) 58%,
+                rgba(100, 120, 140, 0.57) 80%,
+                rgba(20, 25, 30, 0.27) 93%,
+                rgba(0, 0, 0, 0) 100%);
+        opacity: 0.15;
+        pointer-events: none;
+        position: fixed;
+        z-index: 30;
+    }
+}
+@keyframes flicker {
+    0% { opacity: 0.15795 }
+    5% { opacity: 0.31511 }
+    10% { opacity: 0.94554 }
+    15% { opacity: 0.2469 }
+    20% { opacity: 0.62031 }
+    25% { opacity: 0.0293 }
+    30% { opacity: 0.00899 }
+    35% { opacity: 0.5344 }
+    40% { opacity: 0.12778 }
+    45% { opacity: 0.52042 }
+    50% { opacity: 0.3823 }
+    55% { opacity: 0.2198 }
+    60% { opacity: 0.9383 }
+    65% { opacity: 0.86615 }
+    70% { opacity: 0.68695 }
+    75% { opacity: 0.55749 }
+    80% { opacity: 0.96984 }
+    85% { opacity: 0.0361 }
+    90% { opacity: 0.24467 }
+    95% { opacity: 0.08351 }
+    100% { opacity: 0.54813 }
+}
+
+@keyframes crt-output {
+    0% { opacity: 0.9; }
+    50% { opacity: 1; }
+}
+
+@keyframes crt-glow {
+    0% { opacity: 0.1; }
+    50% { opacity: 0.2; }
+}
+
+::selection {
+    background-color: var(--console-color);
+    color: var(--console-bg);
+}
+
+::-moz-selection {
+    background-color: var(--console-color);
+    color: var(--console-bg);
+}
